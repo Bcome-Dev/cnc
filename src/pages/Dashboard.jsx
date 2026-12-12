@@ -1,4 +1,4 @@
-import {useState} from 'react';import {Link} from 'react-router-dom';import {Activity,Gauge,Zap,Wallet,Cpu,Factory,Lightbulb,Fan,Plug} from 'lucide-react';
+import {useState} from 'react';import {Link} from 'react-router-dom';import {Activity,Gauge,Zap,Wallet,Cpu,Factory,Fan,Plug} from 'lucide-react';
 import {LineChart,Line,BarChart,Bar,XAxis,YAxis,Tooltip,CartesianGrid,ResponsiveContainer} from 'recharts';
 import {useMonitor} from '../hooks/useMonitor';import {Card,Stat,Badge,RangeSelect,Empty,Page,ChartBox} from '../components/ui';import {RANGES} from '../config/defaults';import {fmt,rupiah,tm,dtm,hourLabel,inRange,downsample,bucket} from '../utils/format';
 export default function Dashboard(){const{latest:l,conn,settings:st,samples,energyToday,costToday,alerts}=useMonitor();const[rk,setRk]=useState('6h');const ms=RANGES.find(r=>r.k===rk).ms;
@@ -17,8 +17,7 @@ return<Page title="Dashboard" desc="Ringkasan kondisi energi dan operasional mes
 <Card title="Status sistem" className="lg:col-span-1">
 <Row ic={Cpu} l="ESP32"><Badge tone={off?'red':'green'}>{off?'Offline':'Online'}</Badge></Row>
 <Row ic={Factory} l="Mesin CNC"><Badge tone={off?'gray':l?.run?'green':'gray'}>{off?'Tidak diketahui':l?.run?'Beroperasi':'Idle'}</Badge></Row>
-<Row ic={Lightbulb} l="Relay 1 - Lampu dop"><Badge tone={rc(rel[1].on)}>{off?'Tidak tersedia':rel[1].on?'ON':'OFF'}</Badge></Row>
-<Row ic={Fan} l="Relay 2 - Kipas 5V"><Badge tone={rc(rel[2].on)}>{off?'Tidak tersedia':rel[2].on?'ON':'OFF'}</Badge></Row>
+<Row ic={Fan} l="Relay - Kipas 5V"><Badge tone={rc(rel[2].on)}>{off?'Tidak tersedia':rel[2].on?'ON':'OFF'}</Badge></Row>
 <p className="text-xs text-slate-500 mt-3">Pembaruan terakhir: {dtm(conn.lastSeen)}. Status mesin berasal dari jadwal simulasi, belum dari sensor.</p></Card>
 <Card title="Daya real-time (60 sampel terakhir)" className="lg:col-span-2"><ChartBox h={230}><ResponsiveContainer><LineChart data={live}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="t" tick={{fontSize:11}} minTickGap={30}/><YAxis tick={{fontSize:11}} unit=" W" width={55} domain={['auto','auto']}/><Tooltip formatter={v=>[v+' W','Daya']}/><Line type="monotone" dataKey="p" name="Daya (W)" stroke="#f59e0b" dot={false} strokeWidth={2} isAnimationActive={false}/></LineChart></ResponsiveContainer></ChartBox></Card></div>
 <div className="grid lg:grid-cols-3 gap-4">
